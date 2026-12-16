@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نبض العالم</title>
+<meta name="claude:search" content="موقع أخبار عربي يومي اسمه نبض العالم: يعرض كل صباح أبرز الأخبار السياسية والاقتصادية العالمية ملخصة بالذكاء الاصطناعي مع رابط المصدر لكل خبر، ويحفظ كل عدد في أرشيف بالتاريخ. فيه شريط عاجل متحرك، وكرة أرضية دوّارة عليها مواقع الأخبار، وأرقام الأسواق، وتقويم للرجوع لأي يوم. يشبه الصفحة الأولى لجريدة رقمية.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23E1251B%22/%3E%3Cpath d=%22M3 17h7l3-8 5 15 3-9 2 2h6%22 fill=%22none%22 stroke=%22white%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBFAF7,#0D0E11);--ink:light-dark(#111317,#F2F1EC);--mut:light-dark(#62656C,#A3A6AD);--line:light-dark(#E6E3DB,#24262C);--card:light-dark(#FFFFFF,#15171B);--red:#E1251B;--eco:light-dark(#0B6E63,#3CC4B0);--up:light-dark(#0F7B3E,#4ADE80);--dn:light-dark(#C81E1E,#F87171)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{font-family:"Noto Kufi Arabic",sans-serif;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:900;line-height:1.15}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#tick{background:var(--red);color:#fff;display:flex;align-items:center;height:44px;overflow:hidden;position:relative;z-index:12}
+#tick b{flex:none;background:#111317;height:100%;display:flex;align-items:center;gap:10px;padding:0 18px;font-family:"Noto Kufi Arabic";font-size:15px;z-index:1}
+#tick b i{width:9px;height:9px;border-radius:50%;background:#fff;position:relative}
+#tick b i:after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.tk{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+#tkRun{display:flex;width:max-content;animation:run 90s linear infinite;font-weight:600;font-size:15px}
+#tkRun span{padding:0 28px;white-space:nowrap;position:relative}
+#tkRun span:before{content:"◆";position:absolute;right:-6px;opacity:.6;font-size:10px;top:3px}
+.tk:hover #tkRun{animation-play-state:paused}
+@keyframes run{to{transform:translateX(50%)}}
+header{position:sticky;top:0;z-index:11;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-left:auto}
+.logo strong{font:900 28px/1 "Noto Kufi Arabic",sans-serif}
+.logo svg{width:64px;height:30px}
+.logo path{stroke:var(--red);stroke-width:3;fill:none;stroke-dasharray:120;animation:ecg 2.6s linear infinite}
+@keyframes ecg{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+nav.n{display:flex;gap:2px}
+nav.n a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600}
+nav.n a:hover{background:var(--line)}
+.dn{display:flex;align-items:center;gap:6px}
+.dn button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.dn button:disabled{opacity:.35;cursor:default}
+#dLbl{font-weight:700;min-width:9.5em;text-align:center;font-size:15px}
+#prog{position:absolute;bottom:-1px;right:0;height:3px;background:var(--red);width:0}
+@media(max-width:860px){nav.n{display:none}#dLbl{min-width:0;font-size:14px}}
+</style>
+<div id="tick"><b><i></i>عاجل</b><div class="tk"><div id="tkRun"></div></div></div>
+<header><div class="wrap">
+ <a class="logo" href="#top" aria-label="نبض العالم"><svg viewBox="0 0 64 30" aria-hidden="true"><path d="M0 15 H18 L23 4 L30 27 L36 9 L40 15 H64"/></svg><strong>نبض العالم</strong></a>
+ <nav class="n"><a href="#top">اليوم</a><a href="#news">الأخبار</a><a href="#mk">الأسواق</a><a href="#arch">الأرشيف</a></nav>
+ <div class="dn"><button id="prev" type="button" aria-label="اليوم السابق">›</button><span id="dLbl"></span><button id="next" type="button" aria-label="اليوم التالي">‹</button></div>
+</div><div id="prog"></div></header>
+
+<style>
+#top{padding-block:clamp(26px,4vw,56px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+#top .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ed{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--red);margin-bottom:14px}
+.ed:before{content:"";width:28px;height:3px;background:var(--red)}
+#lead{font-size:clamp(30px,4.2vw,50px);font-weight:900;line-height:1.18;margin-bottom:18px}
+#brief{color:var(--mut);font-size:18px;max-width:62ch;min-height:6em;margin:0 0 24px}
+#brief .cur{display:inline-block;width:2px;height:1.1em;background:var(--red);vertical-align:middle;margin-right:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cnt{display:flex;gap:clamp(18px,3vw,40px);flex-wrap:wrap}
+.cnt div{border-top:3px solid var(--ink);padding-top:8px;min-width:96px}
+.cnt div:first-child{border-color:var(--red)}.cnt div:nth-child(2){border-color:var(--eco)}
+.cnt b{display:block;font:900 clamp(36px,4vw,52px)/1 "Noto Kufi Arabic";font-variant-numeric:tabular-nums}
+.cnt span{color:var(--mut);font-size:15px}
+.gl{position:relative;aspect-ratio:1;max-width:580px;width:100%;margin-inline:auto;touch-action:pan-y;cursor:grab}
+.gl canvas{width:100%;height:100%;display:block}
+.gl .halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--red) 12%,transparent),transparent 62%);pointer-events:none}
+#tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:600;max-width:240px;opacity:0;transform:translate(-50%,-120%);transition:opacity .2s;z-index:2}
+.gl small{position:absolute;bottom:2%;left:0;right:0;text-align:center;color:var(--mut);font-size:13px}
+@media(max-width:860px){#top .wrap{grid-template-columns:minmax(0,1fr)}.gl{max-width:420px;order:-1}}
+</style>
+<section id="top"><div class="wrap">
+ <div id="heroTxt">
+  <div class="ed" id="edLbl">عدد اليوم</div>
+  <h1 id="lead">جارِ تحميل أخبار اليوم…</h1>
+  <p id="brief"></p>
+  <div class="cnt"><div><b id="cP">٠</b><span>خبراً سياسياً</span></div><div><b id="cE">٠</b><span>خبراً اقتصادياً</span></div><div><b id="cC">٠</b><span>دولة ومنطقة</span></div></div>
+ </div>
+ <div class="gl" id="gl"><div class="halo"></div><canvas id="globe" aria-label="كرة أرضية عليها مواقع أخبار اليوم"></canvas><div id="tip"></div><small>اسحب لتدوير الكرة · اضغط على نقطة لقراءة خبرها</small></div>
+</div></section>
+
+<style>
+#mk{padding-block:28px;border-bottom:1px solid var(--line);background:var(--card)}
+#mk .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#mk h2{font-size:24px}
+#mk .note{color:var(--mut);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.fg{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg);animation:rise .6s backwards}
+.fg .l{font-size:14px;color:var(--mut);font-weight:600}
+.fg .v{font:800 26px/1.3 "Noto Kufi Arabic";direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.fg .c{font-weight:700;font-size:15px;direction:ltr;text-align:right}
+.fg .c.u{color:var(--up)}.fg .c.d{color:var(--dn)}
+</style>
+<section id="mk"><div class="wrap">
+ <div class="hd"><h2>الأسواق في لمحة</h2><span class="note" id="fNote"></span></div>
+ <div class="figs" id="figs"></div>
+</div></section>
+
+<style>
+#news{padding-block:clamp(32px,5vw,64px)}
+.bar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.tabs{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs button{position:relative;z-index:1;border:0;background:none;padding:10px 20px;min-height:44px;font-weight:700;cursor:pointer;border-radius:10px;transition:color .3s}
+.tabs button[aria-pressed=true]{color:var(--bg)}
+#ind{position:absolute;top:4px;bottom:4px;border-radius:10px;background:var(--ink);transition:all .35s cubic-bezier(.6,0,.2,1)}
+.rg{display:flex;gap:6px;flex-wrap:wrap}
+.rg button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600;font-size:15px}
+.rg button[aria-pressed=true]{border-color:var(--red);color:var(--red);background:color-mix(in srgb,var(--red) 8%,transparent)}
+#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.st{grid-column:span 4;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden;animation:rise .55s backwards;transition:transform .3s,box-shadow .3s,border-color .3s}
+.st:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.08);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+.st.big{grid-column:span 6}
+.st.big h3{font-size:clamp(22px,2.2vw,27px)}
+.st .top{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--mut)}
+.st .k{padding:2px 12px;border-radius:999px;color:#fff;background:var(--red);font-size:13px}
+.st .k.e{background:var(--eco)}
+.st .no{margin-right:auto;font:900 30px/1 "Noto Kufi Arabic";color:var(--line)}
+.st h3{font-size:19px;font-weight:800;line-height:1.45}
+.st p{margin:0;color:var(--mut);font-size:16px;flex:1}
+.st a{align-self:flex-start;color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:2px}
+.st a:hover{color:var(--red)}
+.st.flash{animation:flash 1.6s}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--red)}100%{box-shadow:0 0 0 0 transparent}}
+#empty{display:none;color:var(--mut);padding:30px 0}
+@media(max-width:980px){.st,.st.big{grid-column:span 6}}
+@media(max-width:640px){.st,.st.big{grid-column:span 12}}
+</style>
+<section id="news"><div class="wrap">
+ <div class="bar"><h2>أخبار اليوم</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="نوع الأخبار"><span id="ind"></span><button type="button" data-t="all" aria-pressed="true">الكل</button><button type="button" data-t="p" aria-pressed="false">سياسة</button><button type="button" data-t="e" aria-pressed="false">اقتصاد</button></div>
+ </div>
+ <div class="rg" id="rg" role="group" aria-label="المنطقة" style="margin-bottom:22px"></div>
+ <div id="grid"></div><p id="empty">ما فيه أخبار بهذا الاختيار.</p>
+</div></section>
+
+<style>
+#arch{padding-block:clamp(32px,5vw,64px);background:var(--card);border-top:1px solid var(--line)}
+#arch .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(20px,4vw,56px);align-items:start}
+#arch p{color:var(--mut);max-width:52ch}
+.cal{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--bg)}
+.cal .mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.cal .mh b{font:800 20px "Noto Kufi Arabic"}
+.cal .mh button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.days .w{font-size:13px;color:var(--mut);font-weight:700;padding:4px 0}
+.days button{aspect-ratio:1;border-radius:12px;border:0;background:none;font-weight:600;font-size:15px;position:relative;min-height:40px}
+.days button.has{background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:800}
+.days button.has:after{content:"";position:absolute;bottom:6px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}
+.days button.has:hover{border-color:var(--red)}
+.days button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.days button:disabled{color:var(--line);cursor:default}
+#list{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+#list button{display:flex;justify-content:space-between;gap:12px;text-align:right;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;min-height:44px}
+#list button span{color:var(--mut);font-size:14px;white-space:nowrap}
+#list button:hover{border-color:var(--red)}
+@media(max-width:860px){#arch .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="arch"><div class="wrap in">
+ <div><h2>الأرشيف اليومي</h2>
+  <p>كل صباح ينضاف عدد جديد ويبقى محفوظاً بتاريخه. اختر أي يوم من التقويم وارجع لأخباره كما نُشرت.</p>
+  <div id="list"></div></div>
+ <div class="cal"><div class="mh"><button id="mPrev" type="button" aria-label="الشهر السابق">›</button><b id="mLbl"></b><button id="mNext" type="button" aria-label="الشهر التالي">‹</button></div><div class="days" id="days"></div></div>
+</div></section>
+
+<style>
+footer{padding:30px 0;border-top:1px solid var(--line)}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap;color:var(--mut);font-size:15px}
+footer strong{color:var(--ink);font-family:"Noto Kufi Arabic"}
+</style>
+<footer><div class="wrap"><span><strong>نبض العالم</strong> · يتحدث كل يوم الساعة ٧ صباحاً بتوقيت السعودية</span><span>الأخبار مُلخّصة آلياً بالذكاء الاصطناعي من مصادر منشورة، ولكل خبر رابط مصدره. للتفاصيل الكاملة ارجع للمصدر الأصلي.</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const AR='٠١٢٣٤٥٦٧٨٩',ar=s=>String(s).replace(/\d/g,d=>AR[d]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const longDate=s=>{const d=parse(s);return WD[d.getDay()]+' '+ar(d.getDate())+' '+MONTHS[d.getMonth()]+' '+ar(d.getFullYear())};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let INDEX={days:[]},DAY=null,cur=null,tab='all',region='الكل',calY,calM;
+const cache={};
+
+// ---------- data ----------
+async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function loadDay(d){if(!cache[d])cache[d]=await getJSON('data/'+d+'.json');return cache[d]}
+
+// ---------- counters / typing ----------
+function countTo(el,to,dur=1200){if(reduce){el.textContent=ar(to);return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=ar(Math.round(to*e));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+let typeTok=0;
+function typeText(el,txt){const tok=++typeTok;if(reduce){el.textContent=txt;return}el.textContent='';const cur=document.createElement('span');cur.className='cur';let i=0;
+ const step=()=>{if(tok!==typeTok)return;i=Math.min(txt.length,i+3);el.textContent=txt.slice(0,i);el.appendChild(cur);if(i<txt.length)setTimeout(step,16);else setTimeout(()=>cur.remove(),1500)};step()}
+const fmtNum=(v,f)=>Number(v).toLocaleString('en-US',{minimumFractionDigits:+f,maximumFractionDigits:+f});
+
+// ---------- render a day ----------
+function allStories(D){return [...D.political.map((s,i)=>({...s,k:'p',i})),...D.economic.map((s,i)=>({...s,k:'e',i}))]}
+function render(D){
+ DAY=D;cur=D.date;
+ $('dLbl').textContent=longDate(D.date);$('edLbl').textContent='عدد '+longDate(D.date);
+ const lead=D.political.find(s=>s.priority===1)||D.political[0];
+ $('lead').textContent=lead.title;$('lead').style.animation='none';void $('lead').offsetWidth;$('lead').style.animation='rise .6s';
+ typeText($('brief'),D.brief);
+ const S=allStories(D);
+ countTo($('cP'),D.political.length);countTo($('cE'),D.economic.length);countTo($('cC'),new Set(S.map(s=>s.country)).size);
+ // ticker (duplicated for seamless loop)
+ const tk=S.sort((a,b)=>a.priority-b.priority).map(s=>`<span>${esc(s.title)}</span>`).join('');$('tkRun').innerHTML=tk+tk;
+ // figures
+ $('fNote').textContent=D.figures_note||'';
+ $('figs').innerHTML=(D.figures||[]).map((f,i)=>`<div class="fg" style="animation-delay:${i*70}ms"><div class="l">${esc(f.label)}</div><div class="v" data-v="${+f.value}" data-f="${esc(f.fmt)}" data-u="${esc(f.unit)}">${esc(f.unit)}0</div><div class="c ${f.change>=0?'u':'d'}">${f.change>=0?'▲ +':'▼ '}${fmtNum(f.change,2)}%</div></div>`).join('');
+ document.querySelectorAll('.fg .v').forEach(el=>{const to=+el.dataset.v,f=el.dataset.f,u=el.dataset.u;if(reduce){el.textContent=u+fmtNum(to,f);return}const t0=performance.now();const g=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,4);el.textContent=u+fmtNum(to*e,f);if(k<1)requestAnimationFrame(g)};requestAnimationFrame(g)});
+ // regions
+ const regs=['الكل',...new Set(S.map(s=>s.region))];if(!regs.includes(region))region='الكل';
+ $('rg').innerHTML=regs.map(r=>`<button type="button" data-r="${esc(r)}" aria-pressed="${r===region}">${esc(r)}</button>`).join('');
+ renderGrid();setPins(S);
+ $('prev').disabled=INDEX.days.indexOf(cur)>=INDEX.days.length-1;$('next').disabled=INDEX.days.indexOf(cur)<=0;
+ const d=parse(cur);calY=d.getFullYear();calM=d.getMonth();renderCal();renderList();
+}
+function renderGrid(){
+ const S=allStories(DAY).filter(s=>(tab==='all'||s.k===tab)&&(region==='الكل'||s.region===region));
+ S.sort((a,b)=>a.priority-b.priority||(a.k===b.k?a.i-b.i:(a.k==='p'?-1:1)));
+ $('grid').innerHTML=S.map((s,n)=>`<article class="st${n<2?' big':''}" id="s-${s.k}${s.i}" style="animation-delay:${Math.min(n,10)*55}ms"><div class="top"><span class="k${s.k==='e'?' e':''}">${s.k==='p'?'سياسة':'اقتصاد'}</span><span>${esc(s.region)} · ${esc(s.country)}</span><span class="no">${ar(n+1)}</span></div><h3>${esc(s.title)}</h3><p>${esc(s.summary)}</p><a href="${esc(s.source.url)}" target="_blank" rel="noopener">المصدر: ${esc(s.source.name)} ↗</a></article>`).join('');
+ $('empty').style.display=S.length?'none':'block';
+}
+function moveInd(){const b=document.querySelector('#tabs button[aria-pressed=true]');const ind=$('ind');ind.style.width=b.offsetWidth+'px';ind.style.left=b.offsetLeft+'px'}
+
+// ---------- archive ----------
+function renderCal(){
+ $('mLbl').textContent=MONTHS[calM]+' '+ar(calY);
+ const first=new Date(calY,calM,1),n=new Date(calY,calM+1,0).getDate();let h=WD.map(w=>`<div class="w">${w.replace('ال','').slice(0,2)}</div>`).join('');
+ for(let i=0;i<first.getDay();i++)h+='<span></span>';
+ for(let d=1;d<=n;d++){const s=`${calY}-${String(calM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const has=INDEX.days.includes(s);
+  h+=`<button type="button" ${has?`class="has${s===cur?' sel':''}" data-d="${s}" aria-label="${longDate(s)}"`:'disabled'}>${ar(d)}</button>`}
+ $('days').innerHTML=h;
+}
+function renderList(){$('list').innerHTML=INDEX.days.slice(0,10).map(d=>`<button type="button" data-d="${d}"><b>${longDate(d)}</b><span>${d===cur?'تقرأه الآن':'افتح العدد ←'}</span></button>`).join('')}
+
+// ---------- navigation ----------
+async function go(d,push=true){
+ if(!INDEX.days.includes(d))d=INDEX.latest;
+ try{const D=await loadDay(d);
+  const box=document.querySelector('#heroTxt');if(!reduce&&DAY){box.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateX(40px)'}],{duration:180}).finished.then(()=>{render(D);box.animate([{opacity:0,transform:'translateX(-40px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})})}else render(D);
+  if(push&&location.hash.slice(1)!==d)history.replaceState(null,'','#'+d);
+ }catch(e){$('lead').textContent='ما قدرنا نحمّل هذا العدد.'}
+}
+$('prev').onclick=()=>{const i=INDEX.days.indexOf(cur);if(i<INDEX.days.length-1)go(INDEX.days[i+1])};
+$('next').onclick=()=>{const i=INDEX.days.indexOf(cur);if(i>0)go(INDEX.days[i-1])};
+$('mPrev').onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderCal()};
+$('mNext').onclick=()=>{calM++;if(calM>11){calM=0;calY++}renderCal()};
+$('days').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){go(b.dataset.d);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}};
+$('list').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){go(b.dataset.d);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));moveInd();renderGrid()};
+$('rg').onclick=e=>{const b=e.target.closest('button');if(!b)return;region=b.dataset.r;document.querySelectorAll('#rg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderGrid()};
+addEventListener('hashchange',()=>{const d=location.hash.slice(1);if(d&&d!==cur)go(d,false)});
+addEventListener('resize',moveInd);
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// ---------- globe ----------
+const cv=$('globe'),cx=cv.getContext('2d'),gl=$('gl'),tip=$('tip');
+let W=0,R=0,rotY=-0.6,rotX=0.32,vel=0.0022,drag=null,pins=[],hover=null,t0=performance.now();
+const PTS=[];{const N=1500,g=Math.PI*(3-Math.sqrt(5));for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,r=Math.sqrt(1-y*y),th=g*i;PTS.push([Math.cos(th)*r,y,Math.sin(th)*r])}}
+const ll=(lat,lon)=>{const a=lat*Math.PI/180,b=-lon*Math.PI/180;return [Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b)]};
+function proj(p){let [x,y,z]=p;const cy=Math.cos(rotY),sy=Math.sin(rotY);[x,z]=[x*cy-z*sy,x*sy+z*cy];const cxx=Math.cos(rotX),sx=Math.sin(rotX);[y,z]=[y*cxx-z*sx,y*sx+z*cxx];return [W/2+x*R,W/2-y*R,z]}
+function size(){const r=gl.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);W=r.width;cv.width=W*dpr;cv.height=W*dpr;cx.setTransform(dpr,0,0,dpr,0,0);R=W*0.43}
+const ro=new ResizeObserver(size);ro.observe(gl);
+function setPins(S){pins=S.map(s=>({s,p:ll(s.lat,s.lon),born:performance.now()+Math.random()*600}));if(pins[0]&&!reduce){const tgt=-(pins[0].s.lon*Math.PI/180)-Math.PI/2;spinTo=tgt}}
+let spinTo=null;
+function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888'}
+function arc(a,b,k){const N=40;cx.beginPath();let started=false;for(let i=0;i<=N*k;i++){const t=i/N;const om=Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2])));if(om<1e-3)return;const s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om);const lift=1+0.18*Math.sin(Math.PI*t);const p=[(a[0]*s1+b[0]*s2)*lift,(a[1]*s1+b[1]*s2)*lift,(a[2]*s1+b[2]*s2)*lift];const q=proj(p);if(q[2]<-0.15){started=false;continue}if(!started){cx.moveTo(q[0],q[1]);started=true}else cx.lineTo(q[0],q[1])}cx.stroke()}
+function frame(now){
+ if(!W){requestAnimationFrame(frame);return}
+ if(!drag){if(spinTo!==null){const d=((spinTo-rotY+Math.PI*3)%(Math.PI*2))-Math.PI;rotY+=d*0.04;if(Math.abs(d)<0.01)spinTo=null}else if(!reduce)rotY+=vel}
+ const ink=getComputedStyle(document.body).color,red='#E1251B';
+ cx.clearRect(0,0,W,W);
+ // sphere rim
+ cx.beginPath();cx.arc(W/2,W/2,R,0,Math.PI*2);cx.strokeStyle=ink;cx.globalAlpha=.18;cx.lineWidth=1.2;cx.stroke();
+ // dots
+ cx.fillStyle=ink;for(const p of PTS){const q=proj(p);if(q[2]<0){cx.globalAlpha=.06;cx.fillRect(q[0],q[1],1.2,1.2)}else{cx.globalAlpha=.12+q[2]*.45;const s=.8+q[2]*1.6;cx.beginPath();cx.arc(q[0],q[1],s/2+.3,0,6.283);cx.fill()}}
+ // equator ring
+ cx.globalAlpha=.25;cx.strokeStyle=red;cx.lineWidth=1;cx.beginPath();let st=false;for(let i=0;i<=120;i++){const q=proj(ll(0,i*3));if(q[2]<0){st=false;continue}if(!st){cx.moveTo(q[0],q[1]);st=true}else cx.lineTo(q[0],q[1])}cx.stroke();
+ // arcs between top stories
+ const top=pins.filter(p=>p.s.priority<=2).slice(0,7);cx.strokeStyle=red;cx.lineWidth=1.6;cx.globalAlpha=.55;
+ for(let i=0;i<top.length-1;i++){const k=reduce?1:Math.min(1,Math.max(0,(now-top[i].born-400)/1400));if(k>0)arc(top[i].p,top[i+1].p,k)}
+ // pins
+ hover=null;for(const pn of pins){const q=proj(pn.p);pn.q=q;if(q[2]<0.05||now<pn.born)continue;const a=Math.min(1,Math.max(0,(now-pn.born)/500));const col=pn.s.k==='e'?css('--eco'):red;
+  const ph=((now-pn.born)/1600)%1;cx.globalAlpha=(1-ph)*.6*a;cx.strokeStyle=col;cx.lineWidth=1.5;cx.beginPath();cx.arc(q[0],q[1],4+ph*16,0,6.283);cx.stroke();
+  cx.globalAlpha=a;cx.fillStyle=col;cx.beginPath();cx.arc(q[0],q[1],pn.s.priority===1?6:4.5,0,6.283);cx.fill();cx.strokeStyle=getComputedStyle(document.body).backgroundColor;cx.lineWidth=2;cx.stroke()}
+ cx.globalAlpha=1;requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=14;for(const p of pins){if(!p.q||p.q[2]<0.05)continue;const d=Math.hypot(p.q[0]-x,p.q[1]-y);if(d<bd){bd=d;best=p}}return [best,x,y]}
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ry:rotY,rx:rotX,moved:false};cv.setPointerCapture(e.pointerId);gl.style.cursor='grabbing';spinTo=null});
+cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;rotY=drag.ry+dx*0.008;rotX=Math.max(-1.2,Math.min(1.2,drag.rx+dy*0.006));return}
+ const [p,x,y]=pick(e);if(p){tip.textContent=p.s.title;tip.style.left=x+'px';tip.style.top=y+'px';tip.style.opacity=1;cv.style.cursor='pointer'}else{tip.style.opacity=0;cv.style.cursor=''}});
+cv.addEventListener('pointerup',e=>{const was=drag;drag=null;gl.style.cursor='';if(was&&!was.moved){const [p]=pick(e);if(p){tab='all';region='الكل';document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='all'));document.querySelectorAll('#rg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.r==='الكل'));moveInd();renderGrid();const el=$('s-'+p.s.k+p.s.i);if(el){el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}}}});
+cv.addEventListener('pointerleave',()=>{tip.style.opacity=0});
+
+// ---------- boot ----------
+(async()=>{try{INDEX=await getJSON('data/index.json');INDEX.days.sort().reverse();INDEX.latest=INDEX.latest||INDEX.days[0];
+ const h=location.hash.slice(1);await go(/^\d{4}-\d{2}-\d{2}$/.test(h)?h:INDEX.latest,false);moveInd();
+ }catch(e){$('lead').textContent='ما قدرنا نحمّل الأخبار. حدّث الصفحة.'}})();
+}
+</script>
+</body>
+</html>
