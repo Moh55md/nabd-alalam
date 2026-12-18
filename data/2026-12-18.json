@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T07:00:00+03:00",
+  "brief": "اعترضت السعودية صاروخين باليستيين أطلقهما الحوثيون نحو منطقتها الشرقية، فيما أفاد مراقب بحري بإصابة ناقلة في مضيق هرمز، ووافق قادة الاتحاد الأوروبي على فتح كل فصول مفاوضات العضوية المتبقية مع أوكرانيا. وقُتل أربعة جنود حفظ سلام نيباليين بقذيفة إسرائيلية أصابت منشأة أممية في جنوب سوريا. واقتصادياً قفزت الأسهم الأمريكية بقيادة شركات الرقائق وارتفع النفط بأكثر من 3%، بينما رفع البنك المركزي الأوروبي الفائدة وأبقى بنك إنجلترا عليها.",
+  "figures": [
+    {"label": "S&P 500", "value": 7196, "fmt": "0", "change": 3.2, "unit": ""},
+    {"label": "داو جونز", "value": 48974, "fmt": "0", "change": 2.2, "unit": ""},
+    {"label": "ناسداك", "value": 24420, "fmt": "0", "change": 4.1, "unit": ""},
+    {"label": "خام برنت", "value": 89.3, "fmt": "1", "change": 3.62, "unit": "$"},
+    {"label": "خام غرب تكساس", "value": 81.2, "fmt": "1", "change": 3.65, "unit": "$"},
+    {"label": "الذهب (أونصة)", "value": 3705, "fmt": "0", "change": 1.79, "unit": "$"}
+  ],
+  "figures_note": "أسعار إغلاق الخميس ١٧ ديسمبر ٢٠٢٦ في نيويورك؛ نسب تغير النفط والذهب محسوبة مقارنة بتسوية الأربعاء ١٦ ديسمبر",
+  "political": [
+    {
+      "title": "السعودية تعترض صاروخين باليستيين للحوثيين وإصابة ناقلة في مضيق هرمز",
+      "summary": "اعترضت الدفاعات السعودية صاروخين باليستيين أطلقهما الحوثيون المدعومون من إيران باتجاه المنطقة الشرقية للمملكة، وفق أسوشيتد برس. وقال مراقب بحري إن ناقلة أصيبت في مضيق هرمز.",
+      "region": "الشرق الأوسط",
+      "country": "السعودية",
+      "lat": 26.43,
+      "lon": 50.10,
+      "priority": 1,
+      "source": {"name": "AP", "url": "https://apnews.com/article/saudi-arabia-houthi-yemen-iran-hormuz-december-17-2026-fe52ff71767eec4d6bbf1ddc672993aa"}
+    },
+    {
+      "title": "قادة الاتحاد الأوروبي يوافقون على فتح كل مفاوضات العضوية المتبقية مع أوكرانيا",
+      "summary": "وافق قادة الاتحاد الأوروبي على فتح جميع فصول مفاوضات الانضمام المتبقية مع أوكرانيا، وفق بلومبرغ.",
+      "region": "أوروبا",
+      "country": "بلجيكا",
+      "lat": 50.85,
+      "lon": 4.35,
+      "priority": 1,
+      "source": {"name": "Bloomberg", "url": "https://www.bloomberg.com/news/articles/2026-12-16/eu-leaders-greenlight-all-membership-negotiations-with-ukraine"}
+    },
+    {
+      "title": "مقتل أربعة جنود حفظ سلام نيباليين بقذيفة إسرائيلية في جنوب سوريا",
+      "summary": "أصابت قذيفة إسرائيلية منشأة تابعة للأمم المتحدة في جنوب سوريا ما أسفر عن مقتل أربعة جنود حفظ سلام من نيبال، وقالت وزارة الخارجية السورية إن نحو 10 أشخاص أصيبوا. وقال الجيش الإسرائيلي إن الضربة وقعت عن غير قصد، فيما طالبت نيبال بالتحقيق.",
+      "region": "الشرق الأوسط",
+      "country": "سوريا",
+      "lat": 33.13,
+      "lon": 35.82,
+      "priority": 1,
+      "source": {"name": "Washington Post", "url": "https://www.washingtonpost.com/world/2026/12/16/israeli-military-says-it-inadvertently-struck-un-facility-syria/"}
+    },
+    {
+      "title": "إسرائيل تدفع بخطط لبناء 3104 وحدات استيطانية في الضفة الغربية",
+      "summary": "دفع مجلس التخطيط الأعلى الإسرائيلي خططاً لبناء 3104 وحدات سكنية في الضفة الغربية المحتلة، وفق حركة السلام الآن، بحسب رويترز.",
+      "region": "الشرق الأوسط",
+      "country": "فلسطين",
+      "lat": 31.90,
+      "lon": 35.20,
+      "priority": 2,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/middle-east/israel-approves-advancement-new-settlement-plans-occupied-west-bank-2026-12-16/"}
+    },
+    {
+      "title": "قتيل وأكثر من 20 جريحاً في ضربات روسية على زابوريجيا",
+      "summary": "قال حاكم منطقة زابوريجيا ميخايلو سيميكين إن ضربات روسية ليلية أسفرت عن مقتل شخص وإصابة أكثر من 20 آخرين في جنوب شرق أوكرانيا، وفق رويترز.",
+      "region": "أوروبا",
+      "country": "أوكرانيا",
+      "lat": 47.84,
+      "lon": 35.14,
+      "priority": 2,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/europe/more-than-20-injured-russian-strikes-batter-southeastern-ukraine-2026-12-17/"}
+    },
+    {
+      "title": "مجلس الشيوخ الفلبيني يبدأ التصويت في محاكمة عزل نائبة الرئيس سارة دوتيرتي",
+      "summary": "بدأ مجلس الشيوخ الفلبيني التصويت في محاكمة عزل نائبة الرئيس سارة دوتيرتي بعد محاكمة استمرت 23 أسبوعاً، وفق رويترز.",
+      "region": "آسيا",
+      "country": "الفلبين",
+      "lat": 14.60,
+      "lon": 120.98,
+      "priority": 2,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/asia-pacific/philippines-vp-duterte-faces-make-or-break-ruling-impeachment-trial-2026-12-16/"}
+    },
+    {
+      "title": "كوريا الشمالية تطلق صاروخاً باليستياً باتجاه البحر",
+      "summary": "أطلقت كوريا الشمالية صاروخاً باليستياً باتجاه البحر غداة تعهدها بتعزيز قواتها النووية، وفق أسوشيتد برس. وذكرت وكالة الأنباء المركزية الكورية أن كيم جونغ أون دعا خلال زيارة لمصنع ذخائر إلى توسيع إنتاج الأسلحة الرئيسية.",
+      "region": "آسيا",
+      "country": "كوريا الشمالية",
+      "lat": 39.03,
+      "lon": 125.75,
+      "priority": 2,
+      "source": {"name": "AP", "url": "https://apnews.com/article/north-south-korea-tensions-launch-df5b4b727c6615b3747783e354d2763b"}
+    },
+    {
+      "title": "مجموعة السبع تعرب عن قلقها من حشود عسكرية على حدود إثيوبيا والسودان",
+      "summary": "أعربت دول مجموعة السبع عن قلق بالغ إزاء تقارير عن حشود عسكرية على طول الحدود بين السودان وإثيوبيا، وفق رويترز.",
+      "region": "أفريقيا",
+      "country": "إثيوبيا والسودان",
+      "lat": 12.96,
+      "lon": 36.15,
+      "priority": 2,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/africa/g7-countries-concerned-by-reported-military-build-up-along-sudan-ethiopia-border-2026-12-16/"}
+    },
+    {
+      "title": "البرلمان الإندونيسي يقر قانوناً يخفف أحكام الإعدام",
+      "summary": "أقر البرلمان الإندونيسي قانوناً يفتح الطريق لتجنيب مئات المحكوم عليهم بالإعدام تنفيذ الحكم، بينهم نحو 100 أجنبي، وفق رويترز.",
+      "region": "آسيا",
+      "country": "إندونيسيا",
+      "lat": -6.21,
+      "lon": 106.85,
+      "priority": 3,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/asia-pacific/indonesia-eases-death-penalty-rules-potentially-sparing-hundreds-including-2026-12-17/"}
+    },
+    {
+      "title": "الإفراج عن 225 سجيناً على الأقل في فنزويلا",
+      "summary": "قالت منظمة حقوقية إن 225 سجيناً على الأقل أُفرج عنهم في فنزويلا، وإن وضع بعضهم القانوني غير واضح لأن عفواً أعلنته الرئيسة المؤقتة ديلسي رودريغيز لم يُنشر رسمياً، وفق رويترز.",
+      "region": "الأمريكتان",
+      "country": "فنزويلا",
+      "lat": 10.48,
+      "lon": -66.90,
+      "priority": 3,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/americas/venezuela-frees-least-225-prisoners-rights-group-says-2026-12-16/"}
+    },
+    {
+      "title": "هجمات العصابات في كارفور بهايتي تدفع عشرات الآلاف إلى الفرار",
+      "summary": "أجبرت غارات شنتها عصابات مسلحة على بلدة كارفور قرب العاصمة الهايتية عشرات الآلاف على الفرار من منازلهم، وفق نيويورك تايمز.",
+      "region": "الأمريكتان",
+      "country": "هايتي",
+      "lat": 18.54,
+      "lon": -72.40,
+      "priority": 3,
+      "source": {"name": "New York Times", "url": "https://www.nytimes.com/2026/12/16/world/americas/haiti-gang-raid-carrefour-evacuations.html"}
+    },
+    {
+      "title": "أستراليا تسلّم واشنطن طياراً سابقاً متهماً بتدريب طيارين صينيين",
+      "summary": "سُلّم طيار سابق في مشاة البحرية الأمريكية من أستراليا إلى الولايات المتحدة لمواجهة تهم بانتهاك قوانين ضبط الأسلحة عبر تدريب طيارين صينيين، وفق رويترز.",
+      "region": "أوقيانوسيا",
+      "country": "أستراليا",
+      "lat": -33.87,
+      "lon": 151.21,
+      "priority": 3,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/world/asia-pacific/ex-marine-accused-training-chinese-pilots-extradited-us-australia-2026-12-17/"}
+    }
+  ],
+  "economic": [
+    {
+      "title": "وول ستريت تقفز بقيادة الرقائق: ناسداك يرتفع 4.1% وإس آند بي 3.2%",
+      "summary": "أغلق مؤشر إس آند بي 500 مرتفعاً 3.2% عند 7196 نقطة يوم الخميس، وصعد ناسداك 4.1% إلى 24420 نقطة، والداو 2.2% إلى 48974 نقطة، بقيادة سهم إنفيديا. وتراجعت طلبات إعانة البطالة الأمريكية الأولية بمقدار 14 ألفاً إلى 181 ألفاً.",
+      "region": "الأمريكتان",
+      "country": "الولايات المتحدة",
+      "lat": 40.71,
+      "lon": -74.01,
+      "priority": 1,
+      "source": {"name": "StocksandNews", "url": "https://stocksandnews.com/market-update/2026/12/17/thurs-dec-17-2026/"}
+    },
+    {
+      "title": "المركزي الأوروبي يرفع الفائدة 25 نقطة أساس في آخر اجتماع للاغارد",
+      "summary": "رفع البنك المركزي الأوروبي أسعار الفائدة الرئيسية الثلاثة بمقدار 25 نقطة أساس، ليصل سعر الإيداع إلى 2.75% من 2.50% في ثالث رفع هذا العام. ورفع البنك توقعه للتضخم الأساسي لعام 2027 إلى 2.8% من 2.6%، في آخر اجتماع لكريستين لاغارد رئيسةً له.",
+      "region": "أوروبا",
+      "country": "ألمانيا",
+      "lat": 50.11,
+      "lon": 8.68,
+      "priority": 1,
+      "source": {"name": "Eurasia Business News", "url": "https://eurasiabusinessnews.com/2026/12/17/stock-market-today-december-17-2026-nasdaq-jumps-almost-4-as-chip-rally-powers-wall-street/"}
+    },
+    {
+      "title": "النفط يرتفع أكثر من 3% مع اتساع الهجمات الإيرانية على السفن",
+      "summary": "ارتفع خام غرب تكساس إلى 81.20 دولاراً وبرنت إلى 89.30 دولاراً للبرميل يوم الخميس، مع تصاعد الهجمات الإيرانية على السفن التجارية حول مضيق هرمز. وكانت مخزونات الخام الأمريكية قد تراجعت 2.1 مليون برميل خلافاً للتوقعات بارتفاعها، وفق رويترز.",
+      "region": "الشرق الأوسط",
+      "country": "مضيق هرمز",
+      "lat": 26.57,
+      "lon": 56.25,
+      "priority": 1,
+      "source": {"name": "StocksandNews", "url": "https://stocksandnews.com/market-update/2026/12/17/thurs-dec-17-2026/"}
+    },
+    {
+      "title": "بنك إنجلترا يبقي الفائدة عند 4% بتصويت منقسم 5 مقابل 4",
+      "summary": "أبقى بنك إنجلترا سعر الفائدة عند 4.0% بأغلبية 5 أصوات مقابل 4، وقال إن رفع الفائدة في فبراير وارد.",
+      "region": "أوروبا",
+      "country": "المملكة المتحدة",
+      "lat": 51.51,
+      "lon": -0.09,
+      "priority": 2,
+      "source": {"name": "Eurasia Business News", "url": "https://eurasiabusinessnews.com/2026/12/17/stock-market-today-december-17-2026-nasdaq-jumps-almost-4-as-chip-rally-powers-wall-street/"}
+    },
+    {
+      "title": "بنك اليابان يعلن قراره اليوم والين قرب 162 للدولار",
+      "summary": "يعلن بنك اليابان قراره بشأن الفائدة يوم الجمعة 18 ديسمبر، ويتوقع اقتصاديون رفعها إلى 1.5%. وجرى تداول الين قرب 162 مقابل الدولار، وارتفع عائد السندات اليابانية لأجل عشر سنوات 10 نقاط أساس إلى 2.64%.",
+      "region": "آسيا",
+      "country": "اليابان",
+      "lat": 35.68,
+      "lon": 139.77,
+      "priority": 2,
+      "source": {"name": "Eurasia Business News", "url": "https://eurasiabusinessnews.com/2026/12/17/stock-market-today-december-17-2026-nasdaq-jumps-almost-4-as-chip-rally-powers-wall-street/"}
+    },
+    {
+      "title": "لوتنيك يواجه أسئلة مجلس الشيوخ حول وصول رقائق إنفيديا إلى الصين",
+      "summary": "قال وزير التجارة الأمريكي هوارد لوتنيك أمام لجنة المصارف في مجلس الشيوخ إن الوزارة رخّصت 127 ألف شريحة إنفيديا H200، وإنها تعد قاعدة تلزم مصنعي الرقائق باستخدام برمجيات يمكنها تعطيل الشرائح التي تُنقل إلى الصين. وهدد السيناتور توم تيليس بإصدار مذكرة استدعاء.",
+      "region": "الأمريكتان",
+      "country": "الولايات المتحدة",
+      "lat": 38.90,
+      "lon": -77.04,
+      "priority": 2,
+      "source": {"name": "Eurasia Business News", "url": "https://eurasiabusinessnews.com/2026/12/17/stock-market-today-december-17-2026-nasdaq-jumps-almost-4-as-chip-rally-powers-wall-street/"}
+    },
+    {
+      "title": "وكالة الطاقة: استهلاك الفحم العالمي يبلغ مستوى قياسياً عند 8.9 مليار طن",
+      "summary": "قالت وكالة الطاقة الدولية إن الاستهلاك العالمي للفحم بلغ مستوى قياسياً قدره 8.9 مليار طن متري، مع اضطراب إمدادات النفط والغاز بسبب الحرب مع إيران، وفق نيويورك تايمز.",
+      "region": "عالمي",
+      "country": "فرنسا",
+      "lat": 48.86,
+      "lon": 2.35,
+      "priority": 3,
+      "source": {"name": "New York Times", "url": "https://www.nytimes.com/2026/12/17/business/energy-environment/iran-war-coal-prices.html"}
+    },
+    {
+      "title": "الولايات المتحدة وكولومبيا تستكملان اتفاقاً تجارياً متبادلاً",
+      "summary": "أتمت الولايات المتحدة وكولومبيا اتفاقاً تجارياً متبادلاً يوسّع دخول الصادرات الكولومبية معفاة من الرسوم، ومنها الزهور والملابس، وفق رويترز.",
+      "region": "الأمريكتان",
+      "country": "كولومبيا",
+      "lat": 4.71,
+      "lon": -74.07,
+      "priority": 3,
+      "source": {"name": "Reuters", "url": "https://www.reuters.com/business/autos-transportation/us-colombia-tie-up-trade-deal-easing-tariffs-key-exports-2026-12-16/"}
+    }
+  ]
+}
